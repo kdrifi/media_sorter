@@ -1,0 +1,58 @@
+Manual Page: media_sorter(1)
+
+NAME
+    media_sorter - Organize and deduplicate media files (pictures/videos)
+
+SYNOPSIS
+    media_sorter.sh -i <input_folder> -o <output_folder> [OPTIONS]
+
+DESCRIPTION
+    media_sorter is a Bash script that scans a folder for picture and video files,
+    removes duplicates using rdfind, and optionally sorts pictures by date using EXIF metadata.
+
+OPTIONS
+    -i <path>
+        Specify the input directory containing media files. Required.
+
+    -o <path>
+        Specify the output directory where organized files will be stored. Required.
+
+    --sort-pictures
+        Enable sorting of picture files into a folder structure based on EXIF date:
+        <output_folder>/YYYY/MM/DD/
+
+    --delete-original
+        Delete original media files from the input directory after processing.
+
+    -h, --help
+        Display usage information and exit.
+
+SUPPORTED FORMATS
+    Picture files:
+        jpg, jpeg, png, gif, bmp, tiff, heic, webp
+
+    Video files:
+        mp4, mov, avi, mkv, flv, wmv, m4v, webm
+
+DEPENDENCIES
+    rdfind
+        Used to detect and remove duplicate files.
+
+    exiftool
+        Used to extract EXIF metadata for accurate date-based sorting.
+
+EXAMPLES
+    Sort pictures by EXIF date and copy videos:
+        media_sorter.sh -i ~/DCIM -o ~/Photos --sort-pictures
+
+    Organize media and delete originals:
+        media_sorter.sh -i ~/Media -o ~/Archive --sort-pictures --delete-original
+
+AUTHOR
+    Created by Karim Drifi
+
+VERSION
+    0.9
+
+COPYRIGHT
+    This script is released under the DO WHAT THE FUCK YOU WANT TO PUBLIC LICENSE.
